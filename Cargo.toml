@@ -1,0 +1,10 @@
+[package]
+name = "nextro"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.102"
+bytes = "1.11.1"
+once_cell = "1.21.3"
+tokio = { version = "1.49.0", features = ["full"] }
