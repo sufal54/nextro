@@ -2,10 +2,14 @@ pub struct Cursor<'a> {
     buf: &'a [u8],
     pos: usize,
 }
-
+#[allow(dead_code)]
 impl<'a> Cursor<'a> {
     pub fn new(buf: &'a [u8]) -> Self {
         Self { buf, pos: 0 }
+    }
+
+    pub fn rest_len(&self) -> usize {
+        self.buf.len().saturating_sub(self.pos)
     }
 
     pub fn u8(&mut self) -> Option<u8> {

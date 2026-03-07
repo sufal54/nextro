@@ -1,7 +1,18 @@
-use once_cell::sync::Lazy;
+use std::{ collections::{ HashMap }, sync::Arc };
 
-use crate::db::store::Store;
+use once_cell::sync::Lazy;
+use tokio::sync::RwLock;
+use crate::db::{ database::Database };
 
 pub mod store;
+pub mod expiry;
+pub mod worker;
+pub mod database;
 
-pub static STORE: Lazy<Store> = Lazy::new(Store::new);
+pub static DB: Lazy<Arc<RwLock<Database>>> = Lazy::new(|| {
+    Arc::new(
+        RwLock::new(Database {
+            stores: HashMap::new(),
+        })
+    )
+});
