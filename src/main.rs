@@ -123,7 +123,7 @@ async fn get(db: &str, key: &str) -> Result<Vec<u8>> {
     payload.extend_from_slice(&(key.len() as u16).to_le_bytes());
     payload.extend_from_slice(key.as_bytes());
 
-    send_frame(0x03, 0x02, &payload, None).await
+    send_frame(0x03, 0x01, &payload, None).await
 }
 
 async fn delete(db: &str, key: &str) -> Result<Vec<u8>> {

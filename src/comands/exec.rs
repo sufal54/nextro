@@ -82,7 +82,7 @@ pub async fn execute(frame: Frame<'_>) -> Vec<u8> {
                 }
             };
 
-            if frame.flag % 2 != 0 {
+            if frame.flag == 0x01 || frame.flag == 0x03 {
                 key_value = match zst_encode(key_value) {
                     Some(v) => v,
                     None => {
@@ -173,7 +173,7 @@ pub async fn execute(frame: Frame<'_>) -> Vec<u8> {
                     return encode(frame.version, 0xff, b"Key Not Found");
                 }
             };
-            let value = if frame.flag % 2 != 0 {
+            let value = if frame.flag == 0x01 || frame.flag == 0x03 {
                 match zst_decode(&stored) {
                     Some(v) => v,
                     None => {
@@ -243,7 +243,7 @@ pub async fn execute(frame: Frame<'_>) -> Vec<u8> {
                 }
             };
 
-            DB.read().await.delete(db_name, key_name).await;
+            DB.write().await.delete(db_name, key_name).await;
 
             encode(frame.version, frame.flag, b"OK")
         }
